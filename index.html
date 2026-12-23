@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daniel Louise P. Vallo | Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #030d20;
+    color: white;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    width: 280px;
+    height: 100vh;
+    background: #06152d;
+    border-right: 2px solid #087dff;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+}
+
+.profile {
+    text-align: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #1b477a;
+}
+
+.profile img {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #20d5ff;
+    box-shadow: 0 0 20px #087dff;
+}
+
+.profile h2 {
+    font-size: 18px;
+    margin-top: 12px;
+}
+
+.profile p {
+    color: #20d5ff;
+    font-weight: bold;
+}
+
+nav {
+    margin-top: 25px;
+}
+
+nav a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 14px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+nav a:hover,
+nav a.active {
+    background: linear-gradient(90deg,#087dff,#0646b4);
+    box-shadow: 0 0 15px #087dff;
+}
+
+nav span {
+    margin-left: 15px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    text-align: center;
+    color: #b8c8df;
+}
+
+.sidebar-bottom p {
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.socials {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.socials a {
+    border: 1px solid #087dff;
+    color: #20d5ff;
+    border-radius: 50%;
+    padding: 10px;
+    text-decoration: none;
+}
+
+/* MAIN */
+
+main {
+    margin-left: 280px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 480px;
+    padding: 65px 45px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(120deg,#06152d,#092c63);
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 650px;
+    z-index: 2;
+}
+
+.welcome {
+    background: #063d7b;
+    color: #20d5ff;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin: 25px 0;
+}
+
+.hero h1 span,
+.section-title span {
+    color: #16bfff;
+}
+
+.hero h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #c5d5eb;
+    line-height: 1.8;
+}
+
+.hero-image img {
+    width: 300px;
+    height: 380px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 150px 150px 20px 20px;
+    border: 3px solid #087dff;
+    box-shadow: 0 0 30px #087dff;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 13px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.primary {
+    background: linear-gradient(90deg,#08c4f7,#075bff);
+    color: white;
+    border: none;
+}
+
+.secondary {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+}
+
+/* SECTIONS */
+
+.section {
+    padding: 55px 45px;
+    border-bottom: 1px solid #183b68;
+}
+
+.section-title {
+    margin-bottom: 30px;
+}
+
+.section-title h1 {
+    font-size: 32px;
+}
+
+.section-title p {
+    color: #9fb2ce;
+    font-size: 14px;
+}
+
+.about-box,
+.contact-box {
+    background: #0a1d39;
+    border: 1px solid #1b477a;
+    border-radius: 15px;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+.about-box p {
+    color: #c4d3e7;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+}
+
+.skill {
+    background: #0a1d39;
+    padding: 18px;
+    border: 1px solid #1b477a;
+    border-radius: 12px;
+}
+
+.skill h3 {
+    margin-bottom: 12px;
+}
+
+.progress {
+    height: 12px;
+    background: #203b60;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg,#087dff,#20d5ff);
+    border-radius: 20px;
+}
+
+/* PROJECTS */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.project-card {
+    background: #0a1d39;
+    padding: 25px;
+    border: 1px solid #1b477a;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 0 20px #087dff66;
+}
+
+.project-card h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.project-card p {
+    color: #b6c7df;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.project-card span {
+    display: inline-block;
+    margin-top: 20px;
+    color: #20d5ff;
+    font-size: 13px;
+}
+
+/* CONTACT */
+
+.contact-box p {
+    margin-bottom: 10px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8fa6c6;
+}
+
+/* MOBILE */
+
+.menu-btn {
+    display: none;
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 200;
+    background: #087dff;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 20px;
+}
+
+@media(max-width:1000px) {
+    .sidebar {
+        width: 230px;
+    }
+
+    main {
+        margin-left: 230px;
+    }
+
+    .hero-image img {
+        width: 220px;
+        height: 300px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width:700px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+        transition: .3s;
+        width: 270px;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    main {
+        margin-left: 0;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 85px 22px 35px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-image {
+        margin: 30px auto 0;
+    }
+
+    .hero-image img {
+        width: 230px;
+        height: 280px;
+    }
+
+    .section {
+        padding: 45px 20px;
+    }
+
+    .skills-grid,
+    .projects-grid,
+    .details {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    .sidebar,
+    .menu-btn,
+    .buttons {
+        display: none !important;
+    }
+
+    main {
+        margin: 0;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .section,
+    .hero {
+        background: white;
+        color: black;
+        break-inside: avoid;
+    }
+
+    .about-box,
+    .contact-box,
+    .skill,
+    .project-card {
+        background: white;
+        color: black;
+        border: 1px solid #ccc;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-btn" id="menuBtn">☰</button>
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="profile">
+        <img src="profile.jpg" alt="Profile Picture">
+        <h2>Daniel Louise P. Vallo</h2>
+        <p>UI/UX Designer</p>
+    </div>
+
+    <nav>
+        <a class="active" href="#home">⌂ <span>Home</span></a>
+        <a href="#about">♙ <span>About</span></a>
+        <a href="#skills">〈/〉 <span>Skills</span></a>
+        <a href="#projects">▣ <span>Projects</span></a>
+        <a href="#contact">✉ <span>Contact</span></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <p>"Design. Develop. Inspire."</p>
+        <h3>Follow Me</h3>
+        <div class="socials">
+            <a href="#">in</a>
+            <a href="#">GH</a>
+            <a href="#">Be</a>
+        </div>
+    </div>
+
+</aside>
+
+<main>
+
+<!-- HOME -->
+
+<section id="home" class="hero">
+
+    <div class="hero-content">
+
+        <span class="welcome">
+            WELCOME TO MY PORTFOLIO
+        </span>
+
+        <h1>
+            Hello, I'm<br>
+            Daniel Louise P.
+            <span>Vallo</span>
+        </h1>
+
+        <h2>UI/UX Designer & Front-End Developer</h2>
+
+        <p>
+            I design beautiful, user-friendly, and modern
+            digital experiences. Let's create something
+            amazing together.
+        </p>
+
+        <div class="buttons">
+            <a href="#projects" class="btn primary">
+                View My Projects
+            </a>
+
+            <button class="btn secondary" id="downloadBtn">
+                ↓ Download CV
+            </button>
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+        <img src="profile.jpg" alt="Daniel Vallo">
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about" class="section">
+
+    <div class="section-title">
+        <h1>About <span>Me</span></h1>
+        <p>Get to know me better.</p>
+    </div>
+
+    <div class="about-box">
+
+        <p>
+            I am Daniel Louise P. Vallo, a Bachelor of Science
+            in Information Technology student at Philippine
+            College of Science and Technology.
+
+            I am passionate about technology, web development,
+            and UI/UX design. My goal is to create modern,
+            responsive, and user-friendly websites.
+        </p>
+
+        <div class="details">
+            <p><b>Name:</b> Daniel Louise P. Vallo</p>
+            <p><b>Course:</b> BS Information Technology</p>
+            <p><b>School:</b> Philippine College of Science and Technology</p>
+            <p><b>Career:</b> Future UI/UX Developer</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills" class="section">
+
+    <div class="section-title">
+        <h1>My <span>Skills</span></h1>
+        <p>My design and development capabilities.</p>
+    </div>
+
+    <div class="skills-grid">
+
+        <div class="skill">
+            <h3>HTML</h3>
+            <div class="progress"><span style="width:85%"></span></div>
+        </div>
+
+        <div class="skill">
+            <h3>CSS</h3>
+            <div class="progress"><span style="width:85%"></span></div>
+        </div>
+
+        <div class="skill">
+            <h3>JavaScript</h3>
+            <div class="progress"><span style="width:70%"></span></div>
+        </div>
+
+        <div class="skill">
+            <h3>PHP</h3>
+            <div class="progress"><span style="width:75%"></span></div>
+        </div>
+
+        <div class="skill">
+            <h3>MySQL</h3>
+            <div class="progress"><span style="width:75%"></span></div>
+        </div>
+
+        <div class="skill">
+            <h3>UI/UX Design</h3>
+            <div class="progress"><span style="width:80%"></span></div>
+        </div>
+
+        <div class="skill">
+            <h3>Responsive Design</h3>
+            <div class="progress"><span style="width:80%"></span></div>
+        </div>
+
+        <div class="skill">
+            <h3>Figma</h3>
+            <div class="progress"><span style="width:70%"></span></div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects" class="section">
+
+    <div class="section-title">
+        <h1>My <span>Projects</span></h1>
+        <p>My academic and personal projects.</p>
+    </div>
+
+    <div class="projects-grid">
+
+        <div class="project-card">
+            <h2>Inventory Management System</h2>
+            <p>
+                A system for managing products and monitoring
+                inventory records.
+            </p>
+            <span>PHP | MySQL</span>
+        </div>
+
+        <div class="project-card">
+            <h2>Milk Ordering System</h2>
+            <p>
+                An online ordering system with customer
+                ordering and admin management.
+            </p>
+            <span>PHP | MySQL | CSS</span>
+        </div>
+
+        <div class="project-card">
+            <h2>Personal Portfolio</h2>
+            <p>
+                A responsive website that showcases my
+                personal information and skills.
+            </p>
+            <span>HTML | CSS | JavaScript</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="section">
+
+    <div class="section-title">
+        <h1>Contact <span>Me</span></h1>
+        <p>Let's connect!</p>
+    </div>
+
+    <div class="contact-box">
+        <p>Email: your-email@example.com</p>
+        <p>Phone: Your Phone Number</p>
+        <p>Location: Philippines</p>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 Daniel Louise P. Vallo | All Rights Reserved
+</footer>
+
+</main>
+
+<script>
+
+// MOBILE MENU
+
+const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.getElementById("sidebar");
+
+menuBtn.addEventListener("click", function() {
+    sidebar.classList.toggle("open");
+});
+
+// CLOSE MENU
+
+document.querySelectorAll("nav a").forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        sidebar.classList.remove("open");
+
+        document.querySelectorAll("nav a").forEach(function(item) {
+            item.classList.remove("active");
+        });
+
+        link.classList.add("active");
+
+    });
+
+});
+
+// DOWNLOAD CV
+
+document.getElementById("downloadBtn").addEventListener("click", function() {
+    window.print();
+});
+
+</script>
+
+</body>
+</html>
